@@ -1,55 +1,260 @@
 # Customer Segmentation Intelligence: Transaction-to-RFM Analytics
 
-## Problem statement
-An online retailer needs to distinguish recent, repeat and high-value customers from inactive customers. Can transactional data be converted into useful customer segments without relying on manually assigned labels?
+## Project Overview
 
-## Why it matters
-Aggregated marketing statistics hide differences in buying behaviour. Recency, frequency and monetary value help describe customers and establish hypotheses for targeted campaigns.
+An end-to-end data analytics and machine learning project focused on customer segmentation using Recency, Frequency and Monetary (RFM) analysis and unsupervised machine learning.
 
-## Business / research questions
-- Which customer segments appear in historical purchases?
-- Which cluster count has relatively clear separation?
-- Do historically derived segments differ on later purchasing activity?
+This project transforms real-world retail transaction data into meaningful customer segments to understand purchasing behaviour, customer engagement and retention opportunities.
 
-## Audience
-Retail analysts, CRM teams and customer growth managers.
+## Problem Statement
 
-## Dataset and attribution
-Chen, D. Online Retail, UCI: https://archive.ics.uci.edu/dataset/352/online+retail (UK retailer transactions 2010–2011, CC BY 4.0).
+Online retailers generate large volumes of transactional data but often struggle to identify differences in customer purchasing behaviour.
 
-## Approach
-Audit transaction quality, SQL-style aggregation via pandas, historical RFM, log-transform and scaling, KMeans selection by silhouette, later-period descriptive validation and actionable segment hypotheses.
+Treating all customers equally may result in inefficient marketing strategies and missed customer retention opportunities.
 
-## Scope and limitations
-Single retailer and historical period; customer IDs can be missing. Returns and cancellations excluded from gross purchase measures, so monetary value is not net revenue or margin. Cluster labels are descriptive; campaign effectiveness requires experimentation.
+Can historical transaction data be transformed into meaningful customer segments using RFM analysis and machine learning without manually assigned customer labels?
 
-## Start here: read the executed notebook
-Open **Customer_Segmentation_Intelligence_analysis.ipynb** directly on GitHub. It contains tables, plots, explanations and results. The `run.py` script reproduces the core analysis.
+## Why It Matters
 
-## Run locally
-Python 3.10+ recommended. Run from this project directory.
+Data-driven customer segmentation can potentially support:
+
+- Customer relationship management (CRM)
+- Customer retention strategies
+- Targeted marketing campaigns
+- Customer purchasing behaviour analysis
+- Customer engagement assessment
+- Marketing resource optimization
+- Retail business intelligence
+
+Understanding customer behaviour enables businesses to develop more relevant marketing strategies and identify potential growth opportunities.
+
+## Business and Research Questions
+
+- Which customer segments emerge from historical transaction data?
+- How do customers differ in purchasing frequency, recency and spending behaviour?
+- What is the optimal number of clusters based on silhouette analysis?
+- Do historically identified customer segments demonstrate different subsequent purchasing behaviours?
+- Which customer segments could be prioritized for retention and engagement campaigns?
+- How can customer segmentation support data-driven business decisions?
+
+## Dataset
+
+**Source:** UCI Machine Learning Repository — Online Retail Dataset.
+
+**Author:** Daqing Chen.
+
+**Data type:** Real-world online retail transactional data.
+
+**Geographical coverage:** United Kingdom-based online retailer.
+
+**Time period:** 2010–2011.
+
+**License:** CC BY 4.0.
+
+**Dataset link:** https://archive.ics.uci.edu/dataset/352/online+retail
+
+The dataset contains historical customer transactions, product information, purchase quantities, transaction dates and unit prices.
+
+## Methodology
+
+1. Data acquisition and validation
+2. Transaction quality assessment
+3. Missing-value analysis
+4. Returns and cancellation filtering
+5. Exploratory data analysis
+6. Customer-level transaction aggregation
+7. RFM feature engineering
+8. Logarithmic transformation
+9. Feature standardization
+10. K-Means clustering
+11. Cluster evaluation using silhouette scores
+12. Customer segment profiling
+13. Subsequent purchasing behaviour analysis
+14. Business insight generation
+
+## RFM Analysis
+
+RFM analysis is a customer analytics technique that evaluates purchasing behaviour using three key dimensions.
+
+| Feature | Description |
+|---|---|
+| Recency (R) | Time elapsed since the customer's most recent purchase |
+| Frequency (F) | Number of purchases made by the customer |
+| Monetary (M) | Total gross purchase value generated by the customer |
+
+These features provide a structured representation of customer behaviour and serve as inputs for unsupervised machine learning.
+
+## Machine Learning Approach
+
+K-Means clustering was used to identify customer segments based on historical RFM characteristics.
+
+The analytical workflow included:
+
+- RFM feature engineering
+- Logarithmic transformation of skewed features
+- Feature scaling
+- Evaluation of cluster counts from 2 to 6
+- Silhouette-based cluster selection
+- Customer segment profiling
+- Subsequent purchasing behaviour evaluation
+
+Customer segmentation was developed using historical transaction data. A later 60-day observation period was used to assess differences in subsequent purchasing behaviour.
+
+## Results
+
+The historical customer snapshot included 3,731 identified customers.
+
+Among the evaluated cluster configurations, K-Means with two clusters achieved the highest sampled silhouette score.
+
+| Evaluation Metric | Result |
+|---|---:|
+| Customers analyzed | 3,731 |
+| Cluster configurations evaluated | 2–6 |
+| Selected number of clusters | 2 |
+| Silhouette score | 0.423 |
+| Subsequent purchase rate — Segment 0 | 71.1% |
+| Subsequent purchase rate — Segment 1 | 34.5% |
+| Purchase rate difference | 36.6 percentage points |
+| Subsequent observation period | 60 days |
+
+Segment 0 demonstrated a substantially higher subsequent purchase rate than Segment 1.
+
+Customers in Segment 0 were approximately 2.06 times as likely to make a subsequent purchase during the observation period.
+
+The silhouette score indicates moderate cluster separation, suggesting meaningful but overlapping customer behaviour patterns.
+
+These findings represent observed associations rather than causal effects of marketing interventions.
+
+## Business Insights and Recommendations
+
+| Finding | Potential Business Application |
+|---|---|
+| Segment 0 demonstrated higher subsequent purchasing activity | Evaluate loyalty and continued engagement campaigns |
+| Segment 1 demonstrated lower subsequent purchasing activity | Investigate customer reactivation and retention opportunities |
+| Customer purchasing behaviour varies across segments | Develop segment-specific marketing strategies |
+| Moderate cluster separation | Refine segmentation using additional behavioural features |
+| Differences in subsequent purchase rates | Design controlled experiments to evaluate targeted campaigns |
+
+These recommendations represent business hypotheses derived from historical data. Randomized controlled marketing experiments would be required to establish campaign effectiveness.
+
+## Technologies Used
+
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- Matplotlib
+- Jupyter Notebook
+- Google Colab
+- Exploratory Data Analysis
+- RFM Analysis
+- K-Means Clustering
+- Unsupervised Machine Learning
+- Feature Engineering
+- Customer Analytics
+
+## Run the Project Using Google Colab
+
+The Jupyter notebook provides the primary analytical workflow and can be executed using Google Colab.
+
+1. Download `Customer_Segmentation_Intelligence_analysis.ipynb` from this repository.
+2. Open https://colab.research.google.com/
+3. Select **File → Upload notebook**.
+4. Upload the downloaded notebook.
+5. Select **Runtime → Run all**.
+6. Review the generated analytical tables, customer segments, visualizations and evaluation results.
+
+The notebook is designed to retrieve the public dataset automatically.
+
+If automatic retrieval fails, download `Online Retail.xlsx` from the official UCI Machine Learning Repository and configure the notebook to use the downloaded dataset.
+
+## Run Locally (Alternative)
+
+Python 3.10 or later is recommended.
+
 ```bash
 python -m pip install -r requirements.txt
 python run.py
 python -m unittest discover -s tests
 ```
-Or upload `Customer_Segmentation_Intelligence_analysis.ipynb` to Google Colab and run all cells (CPU). If the download fails, download Online Retail.xlsx or its UCI ZIP and pass --data PATH.
 
-## Outputs
-CSV audit and analytical tables, PNG visualizations, JSON evaluation metrics, and a serialized model when applicable. Review the notebook for method choices and evidence. Do not unpickle files from untrusted sources.
+If automatic dataset retrieval fails:
 
-## Repository organization
-- `Customer_Segmentation_Intelligence_analysis.ipynb`: narrative, executable workflow
-- `run.py`: reproducible command-line pipeline
-- `requirements.txt`: dependencies
-- `tests/`: basic regression/validation tests
-- `reference_results/`: outputs from an actual run against public data
-- `.github/workflows/check.yml`: offline syntax/unit check
+```bash
+python run.py --data PATH
+```
 
-## Reference results
-The historical snapshot covered **3,731 identified customers**. Among k=2–6, 2 clusters had the best sampled silhouette (0.423). Segment 0 showed a 71.1% subsequent purchase rate versus 34.5% for segment 1 over the later 60-day interval. These are observed descriptive differences, not causal treatment effects. Test a tailored retention campaign with a randomized control before claiming lift.
+Replace `PATH` with the location of the downloaded Excel dataset or UCI ZIP file.
 
-Reference outputs were generated from the real public dataset.
+## Repository Structure
 
-## Responsible use
-This independent educational portfolio project is not a production or clinical/financial decision system. Dataset owners retain their respective rights. Cite the data source above.
+```text
+customer-segmentation-intelligence/
+├── Customer_Segmentation_Intelligence_analysis.ipynb
+├── README.md
+├── run.py
+├── requirements.txt
+├── tests/
+├── reference_results/
+└── .github/
+    └── workflows/
+        └── check.yml
+```
+
+## Project Outputs
+
+- Transaction quality assessment
+- Exploratory data analysis
+- Customer-level RFM metrics
+- Customer purchasing behaviour analysis
+- Cluster evaluation results
+- Silhouette score analysis
+- Customer segment profiles
+- Subsequent purchasing behaviour comparisons
+- Analytical visualizations
+- CSV analytical results
+- JSON evaluation metrics
+
+Reference outputs were generated using the real public dataset.
+
+## Limitations
+
+- The dataset represents a single online retailer.
+- Historical transactions may not reflect current customer purchasing behaviour.
+- Transactions with missing customer identifiers cannot be included in customer-level segmentation.
+- Returns and cancellations are excluded from gross purchase measures.
+- Monetary value represents gross purchase value rather than net revenue or profit margin.
+- Customer segments are descriptive and may change over time.
+- Moderate cluster separation indicates overlapping customer characteristics.
+- Observed purchasing differences do not establish causal relationships.
+- External validation is required to assess broader applicability.
+
+## Future Improvements
+
+- Customer lifetime value (CLV) modelling
+- Customer churn prediction
+- Market basket analysis
+- Product recommendation systems
+- Advanced customer segmentation using hierarchical clustering and Gaussian mixture models
+- SQL-based customer analytics pipelines
+- Interactive customer analytics dashboards using Power BI or Streamlit
+- A/B testing for targeted marketing campaigns
+- Automated customer segmentation and monitoring
+
+## Responsible Use
+
+This independent educational portfolio project uses publicly available historical retail transaction data.
+
+It is intended to demonstrate data analytics, customer segmentation, machine learning, statistical evaluation and business intelligence skills.
+
+The findings should not be treated as validated marketing strategies without further business evaluation and controlled experimentation.
+
+Dataset owners retain their respective rights.
+
+## Author
+
+**Anurag Yadav**
+
+M.Tech Bioinformatics | University of Hyderabad
+
+Research interests: Data Science, Machine Learning, Artificial Intelligence, Business Analytics and Predictive Analytics.
