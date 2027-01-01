@@ -24,7 +24,7 @@ Audit transaction quality, SQL-style aggregation via pandas, historical RFM, log
 Single retailer and historical period; customer IDs can be missing. Returns and cancellations excluded from gross purchase measures, so monetary value is not net revenue or margin. Cluster labels are descriptive; campaign effectiveness requires experimentation.
 
 ## Start here: read the executed notebook
-Open **analysis.ipynb** directly on GitHub. It contains actual tables, plots, numbered code cells, step-by-step explanations and reference findings. The notebook is the primary workflow. The retained command-line pipeline reproduces the core analysis; the expanded notebook adds visualizations and diagnostics.
+Open **Customer_Segmentation_Intelligence_analysis.ipynb** directly on GitHub. It contains tables, plots, explanations and results. The `run.py` script reproduces the core analysis.
 
 ## Run locally
 Python 3.10+ recommended. Run from this project directory.
@@ -33,13 +33,13 @@ python -m pip install -r requirements.txt
 python run.py
 python -m unittest discover -s tests
 ```
-Or upload `analysis.ipynb` to Google Colab and run all cells (CPU). If the download fails, download Online Retail.xlsx or its UCI ZIP and pass --data PATH..
+Or upload `Customer_Segmentation_Intelligence_analysis.ipynb` to Google Colab and run all cells (CPU). If the download fails, download Online Retail.xlsx or its UCI ZIP and pass --data PATH.
 
 ## Outputs
 CSV audit and analytical tables, PNG visualizations, JSON evaluation metrics, and a serialized model when applicable. Review the notebook for method choices and evidence. Do not unpickle files from untrusted sources.
 
 ## Repository organization
-- `analysis.ipynb`: narrative, executable workflow
+- `Customer_Segmentation_Intelligence_analysis.ipynb`: narrative, executable workflow
 - `run.py`: reproducible command-line pipeline
 - `requirements.txt`: dependencies
 - `tests/`: basic regression/validation tests
