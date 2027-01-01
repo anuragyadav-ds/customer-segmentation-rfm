@@ -33,7 +33,7 @@ python -m pip install -r requirements.txt
 python run.py
 python -m unittest discover -s tests
 ```
-Or upload `analysis.ipynb` to Google Colab and run all cells (CPU). Four UCI notebooks download their datasets automatically; you can also set PORTFOLIO_DATA_FILE to a local source file before loading. The diabetes dataset is bundled with scikit-learn. If download fails, download Online Retail.xlsx or its UCI ZIP and pass --data PATH.
+Or upload `analysis.ipynb` to Google Colab and run all cells (CPU). If the download fails, download Online Retail.xlsx or its UCI ZIP and pass --data PATH..
 
 ## Outputs
 CSV audit and analytical tables, PNG visualizations, JSON evaluation metrics, and a serialized model when applicable. Review the notebook for method choices and evidence. Do not unpickle files from untrusted sources.
@@ -53,12 +53,3 @@ Reference outputs were generated from the real public dataset.
 
 ## Responsible use
 This independent educational portfolio project is not a production or clinical/financial decision system. Dataset owners retain their respective rights. Cite the data source above.
-
-
-## Notebook execution evidence
-### Reference findings and marketing hypotheses
-
-From **541,909** transaction lines, 397,884 eligible lines were retained. The historical snapshot contained 3,731 known customers. The best sampled silhouette was 0.423 for k=2. Segment 0 showed a 71.1% later purchase rate compared with 34.5% in segment 1. RFM differentiated historical customer behavior and later activity. These are descriptive segments. A randomized controlled retention experiment would be needed to estimate incremental campaign lift.
-
-
-The expanded notebook's outputs were captured from actual execution in Python. The included results are educational benchmark evidence, not products validated for deployment.
