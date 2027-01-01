@@ -1,0 +1,18 @@
+{
+  "project": "04_customer_segmentation",
+  "intended_use": "Educational customer segmentation and descriptive campaign-hypothesis development.",
+  "data_source": "UCI Online Retail: https://archive.ics.uci.edu/dataset/352/online+retail (CC BY 4.0)",
+  "metrics": {
+    "raw_rows": 541909,
+    "retained_rows": 397884,
+    "excluded_rows": 144025,
+    "historical_customers": 3731,
+    "cutoff": "2011-10-10 12:50:00",
+    "selected_k": 2,
+    "silhouette": 0.4226517219773413
+  },
+  "limitations": "Single historic retailer; returns and cancellations are excluded from gross-value calculations; anonymous customer IDs are missing for some records. Segments do not prove campaign effectiveness; consider randomized tests and current data.",
+  "random_seed": 42,
+  "python": "3.12.16",
+  "scikit_learn": "1.8.0"
+}

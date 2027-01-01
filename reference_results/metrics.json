@@ -1,0 +1,9 @@
+{
+  "raw_rows": 541909,
+  "retained_rows": 397884,
+  "excluded_rows": 144025,
+  "historical_customers": 3731,
+  "cutoff": "2011-10-10 12:50:00",
+  "selected_k": 2,
+  "silhouette": 0.4226517219773413
+}
